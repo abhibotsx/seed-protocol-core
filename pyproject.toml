@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seed-protocol-core"
+version = "0.1.1"
+description = "Open schema validator + CLI for the SEED Protocol AI personality format. Hosted engines (Astro v2, Kavach, Pantheon, Dharana) run on seed.abhibots.com — free."
+readme = "README.md"
+license = {text = "AGPL-3.0-or-later"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Abhiraj Singh", email = "abhi@seed.abhibots.com"},
+]
+keywords = ["ai", "personality", "seed", "schema", "llm", "prompt", "validator"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "jsonschema>=4.17",
+    "click>=8.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+[project.scripts]
+seed = "seed_protocol_core.cli:main"
+
+[project.urls]
+Homepage = "https://seed.abhibots.com"
+Documentation = "https://seed.abhibots.com/connect"
+Source = "https://github.com/AbhiWisdom/seed-protocol-core"
+HostedEngines = "https://seed.abhibots.com/login"
+Issues = "https://github.com/AbhiWisdom/seed-protocol-core/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+seed_protocol_core = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

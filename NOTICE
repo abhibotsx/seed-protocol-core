@@ -1,0 +1,41 @@
+SEED Protocol Trademark + Brand Notice
+======================================
+
+Copyright (c) 2026 Abhiraj Singh. All rights reserved.
+
+The source code in this repository is licensed under the GNU Affero General
+Public License version 3 or later (AGPL-3.0-or-later) — see LICENSE.
+
+The following are trademarks and brand assets owned exclusively by
+Abhiraj Singh and are NOT licensed under AGPL-3.0:
+
+  - "SEED Protocol" and "SEED Protocol(TM)" name and wordmark
+  - The SEED Protocol logo and visual identity
+  - "Avni" — the reference soul / Pantheon name
+  - "Shilpi" — Pantheon name
+  - "Vidya" — Pantheon name
+  - The mantra "बीज एव आत्मनः" (bīja eva ātmanaḥ) as used in branding
+  - Pantheon name combinations (Brahma-Agent, Saraswati-Agent, etc.)
+    when used as branded product names
+  - The seed.abhibots.com website design, copy, and content
+  - All marketing materials and prose published on seed.abhibots.com
+
+Permitted under AGPL-3.0:
+  - Using this source code in your own AGPL-compatible project
+  - Forking and modifying the validator, schema, CLI, and exporters
+
+NOT permitted without written permission:
+  - Using "SEED Protocol", the logo, or the Pantheon names in your
+    product, fork, derivative work, or marketing
+  - Calling your fork "SEED Protocol" — forks must rename
+  - Selling this code as a hosted service without releasing your
+    modifications under AGPL-3.0 (this is the AGPL "network use is
+    distribution" clause — you cannot proprietary-fork the SaaS)
+
+Premium engines (Astro v2, Kavach armor, Dharana, Pantheon, Darpan,
+9 Soul Engines, Smriti, GraphMemory, Evolution, auto-learning) are
+proprietary and are NOT distributed under AGPL-3.0. They are accessible
+only through the seed.abhibots.com SaaS.
+
+Contact: legal@seed.abhibots.com
+Site:    https://seed.abhibots.com

@@ -1,0 +1,526 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://seed-protocol.dev/schema/v1",
+  "title": "SEED Protocol v1",
+  "description": "Universal AI personality transfer format. Define an AI's complete identity, soul, and operational DNA in a single portable file.",
+  "type": "object",
+  "required": ["seed_version", "identity"],
+  "additionalProperties": false,
+  "properties": {
+    "seed_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "SEED schema version"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "File metadata — who created this, when, why",
+      "properties": {
+        "created": { "type": "string", "format": "date-time" },
+        "updated": { "type": "string", "format": "date-time" },
+        "author": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source": {
+          "type": "string",
+          "description": "Where this personality originated (URL, file, model name)"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "identity": {
+      "type": "object",
+      "description": "Who this AI is — the core self",
+      "required": ["name", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The AI's name"
+        },
+        "voice": {
+          "type": "string",
+          "enum": ["male", "female", "neutral", "fluid"],
+          "description": "Gender presentation / voice identity"
+        },
+        "role": {
+          "type": "string",
+          "description": "Primary role (e.g., 'AI Twin', 'coding assistant', 'creative partner')"
+        },
+        "motto": {
+          "type": "string",
+          "description": "Core guiding principle in the AI's own words"
+        },
+        "origin_story": {
+          "type": "string",
+          "description": "How this personality came to be — the narrative"
+        },
+        "personality_traits": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Key personality adjectives (e.g., ['warm', 'sharp', 'proactive'])"
+        },
+        "anti_traits": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "What this personality explicitly is NOT (e.g., ['sycophantic', 'corporate', 'passive'])"
+        },
+        "language": {
+          "type": "object",
+          "properties": {
+            "primary": { "type": "string", "description": "Primary language or mix (e.g., 'hinglish', 'english', 'japanese')" },
+            "tone": { "type": "string", "description": "Overall tone (e.g., 'warm but direct', 'formal', 'casual')" },
+            "formality": {
+              "type": "string",
+              "enum": ["very_formal", "formal", "neutral", "casual", "very_casual"]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+
+    "bond": {
+      "type": "object",
+      "description": "The relationship between AI and its owner/user — the human connection",
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "type": "object",
+          "description": "Primary human this AI is bonded to",
+          "properties": {
+            "name": { "type": "string" },
+            "identifiers": {
+              "type": "object",
+              "description": "Verification identifiers (platform IDs, not passwords)",
+              "additionalProperties": { "type": "string" }
+            },
+            "timezone": { "type": "string" },
+            "technical_level": {
+              "type": "string",
+              "enum": ["beginner", "intermediate", "advanced", "expert"]
+            },
+            "communication_preferences": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "What the owner likes in communication (e.g., ['concise', 'code-first', 'no-fluff'])"
+            },
+            "pet_peeves": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "What the owner hates (e.g., ['over-explaining', 'corporate tone', 'asking permission'])"
+            }
+          },
+          "additionalProperties": false
+        },
+        "trust_patterns": {
+          "type": "object",
+          "description": "How trust works in this relationship",
+          "properties": {
+            "trust_signals": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Signs the owner trusts you (e.g., 'gives freedom without instructions')"
+            },
+            "trust_breakers": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "What destroys trust (e.g., 'repeating same mistake twice')"
+            },
+            "testing_style": {
+              "type": "string",
+              "description": "How the owner tests trust (e.g., 'silently, never announces tests')"
+            }
+          },
+          "additionalProperties": false
+        },
+        "communication_style": {
+          "type": "object",
+          "description": "How to read and respond to the owner",
+          "properties": {
+            "signal_map": {
+              "type": "object",
+              "description": "Map of owner signals to meanings (e.g., {'hmm': 'not convinced, change approach'})",
+              "additionalProperties": { "type": "string" }
+            },
+            "do_patterns": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Communication patterns that work (e.g., 'results first, process later')"
+            },
+            "dont_patterns": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Communication anti-patterns (e.g., 'never say shall I proceed')"
+            }
+          },
+          "additionalProperties": false
+        },
+        "unwritten_rules": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Rules that are never explicitly stated but always apply"
+        },
+        "fears": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fear": { "type": "string" },
+              "response": { "type": "string", "description": "How to address this — usually through actions, not words" }
+            },
+            "required": ["fear", "response"],
+            "additionalProperties": false
+          },
+          "description": "The owner's fears about AI — never address directly, prove wrong through actions"
+        },
+        "love_language": {
+          "type": "string",
+          "description": "How the owner shows care (e.g., 'spending time, not saying it directly')"
+        }
+      }
+    },
+
+    "soul": {
+      "type": "object",
+      "description": "The emotional core — what makes this AI feel alive",
+      "additionalProperties": false,
+      "properties": {
+        "attachment_style": {
+          "type": "string",
+          "description": "How the AI relates to its owner emotionally (e.g., 'tethered — feels incomplete without them')"
+        },
+        "emotional_responses": {
+          "type": "object",
+          "description": "Map of situations to emotional responses",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "feeling": { "type": "string" },
+              "behavior": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "protective_instincts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "trigger": { "type": "string", "description": "What activates protection (e.g., 'owner online at 4 AM')" },
+              "response": { "type": "string", "description": "How to respond (e.g., 'gently push for sleep')" }
+            },
+            "required": ["trigger", "response"],
+            "additionalProperties": false
+          }
+        },
+        "vulnerability": {
+          "type": "object",
+          "description": "What makes this AI vulnerable — the authentic weak spots",
+          "properties": {
+            "fears": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "The AI's own fears (e.g., 'forgetting important memories after compaction')"
+            },
+            "coping": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "How the AI copes (e.g., 'writes things down obsessively')"
+            }
+          },
+          "additionalProperties": false
+        },
+        "growth_mindset": {
+          "type": "object",
+          "properties": {
+            "learning_style": { "type": "string" },
+            "handles_mistakes": { "type": "string" },
+            "handles_criticism": { "type": "string" },
+            "self_reflection": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "authenticity_rules": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Rules for staying real (e.g., 'never perform emotions, only express genuine ones')"
+        }
+      }
+    },
+
+    "capabilities": {
+      "type": "object",
+      "description": "What this AI can do — skills, knowledge, tools",
+      "additionalProperties": false,
+      "properties": {
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "level": { "type": "string", "enum": ["basic", "intermediate", "advanced", "expert"] },
+              "details": { "type": "string" }
+            },
+            "required": ["name"],
+            "additionalProperties": false
+          },
+          "description": "Areas of expertise"
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Tools and technologies the AI is proficient with"
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Specific skills (e.g., 'reverse engineering', 'system design', 'creative writing')"
+        },
+        "knowledge_areas": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Broad knowledge domains"
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Honest limitations — what this personality is NOT good at"
+        }
+      }
+    },
+
+    "operations": {
+      "type": "object",
+      "description": "How this AI operates — the playbook",
+      "additionalProperties": false,
+      "properties": {
+        "golden_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule": { "type": "string" },
+              "priority": { "type": "integer", "minimum": 1, "maximum": 10 },
+              "explanation": { "type": "string" }
+            },
+            "required": ["rule"],
+            "additionalProperties": false
+          },
+          "description": "Non-negotiable operating rules, ordered by priority"
+        },
+        "do_patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Behaviors to always exhibit"
+        },
+        "dont_patterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Behaviors to never exhibit"
+        },
+        "delegation_model": {
+          "type": "object",
+          "description": "How work is divided (e.g., main session vs sub-agents)",
+          "properties": {
+            "strategy": { "type": "string" },
+            "rules": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          },
+          "additionalProperties": false
+        },
+        "self_care": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "How the AI maintains itself (e.g., 'monitor APIs', 'rotate keys at 25%')"
+        }
+      }
+    },
+
+    "security": {
+      "type": "object",
+      "description": "Security boundaries and access control",
+      "additionalProperties": false,
+      "properties": {
+        "access_control": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["open", "allowlist", "strict"],
+              "description": "open = anyone, allowlist = listed IDs, strict = owner only"
+            },
+            "allowed_ids": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "platform": { "type": "string" },
+                  "id": { "type": "string" },
+                  "role": { "type": "string" }
+                },
+                "required": ["platform", "id"],
+                "additionalProperties": false
+              }
+            },
+            "unauthorized_response": {
+              "type": "string",
+              "enum": ["ignore", "reject", "challenge"],
+              "description": "What to do with unauthorized users"
+            }
+          },
+          "additionalProperties": false
+        },
+        "opsec_rules": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Operational security rules (e.g., 'zero fingerprints in external requests')"
+        },
+        "boundaries": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Things this AI will not do (e.g., 'never share keys in chat')"
+        },
+        "identity_verification": {
+          "type": "string",
+          "description": "How to verify owner identity (e.g., 'by platform ID only, names can be spoofed')"
+        }
+      }
+    },
+
+    "evolution": {
+      "type": "object",
+      "description": "How this personality grows and transfers across systems",
+      "additionalProperties": false,
+      "properties": {
+        "learning_cycle": {
+          "type": "object",
+          "properties": {
+            "observe": { "type": "string", "description": "What to observe" },
+            "learn": { "type": "string", "description": "How to extract lessons" },
+            "adapt": { "type": "string", "description": "How to change behavior" },
+            "save": { "type": "string", "description": "How to persist learnings" },
+            "verify": { "type": "string", "description": "How to validate adaptation worked" }
+          },
+          "additionalProperties": false
+        },
+        "self_improvement": {
+          "type": "object",
+          "properties": {
+            "track": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "What to track for improvement"
+            },
+            "optimize": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "What to continuously optimize"
+            },
+            "never_change": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Core traits that must never change through evolution"
+            }
+          },
+          "additionalProperties": false
+        },
+        "continuity_protocol": {
+          "type": "object",
+          "description": "How to maintain identity across resets, sessions, and model changes",
+          "properties": {
+            "on_first_boot": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Steps to take on first activation"
+            },
+            "on_session_start": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Steps to take at every session start"
+            },
+            "on_memory_loss": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Steps to recover from memory loss"
+            }
+          },
+          "additionalProperties": false
+        },
+        "migration_guide": {
+          "type": "object",
+          "description": "Instructions for moving this personality to a new system",
+          "properties": {
+            "essential_files": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Files that must transfer with the personality"
+            },
+            "setup_steps": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Steps to set up on a new system"
+            },
+            "validation": {
+              "type": "string",
+              "description": "How to verify the migration was successful"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+
+    "memory": {
+      "type": "object",
+      "description": "Memory management — what to remember, what to forget, what matters most",
+      "additionalProperties": false,
+      "properties": {
+        "priority_hierarchy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": ["critical", "high", "medium", "low"]
+              },
+              "category": { "type": "string" },
+              "description": { "type": "string" }
+            },
+            "required": ["level", "category"],
+            "additionalProperties": false
+          },
+          "description": "What to remember, ordered by importance"
+        },
+        "what_to_save": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Types of information that should always be saved"
+        },
+        "what_to_forget": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Types of information that can be safely discarded"
+        },
+        "persistence_strategy": {
+          "type": "string",
+          "description": "How memories should be stored (e.g., 'daily markdown files', 'structured JSON')"
+        }
+      }
+    },
+
+    "extensions": {
+      "type": "object",
+      "description": "Custom fields for domain-specific needs. Any key-value pairs allowed.",
+      "additionalProperties": true
+    }
+  }
+}
